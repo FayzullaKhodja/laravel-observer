@@ -70,6 +70,7 @@ OBSERVER_MAX_MESSAGE_LENGTH=8192
 OBSERVER_MAX_TRACE_LENGTH=32768
 OBSERVER_MAX_CONTEXT_BYTES=32768
 OBSERVER_APP_NAME=
+OBSERVER_HOSTNAME=
 OBSERVER_LEVEL=debug
 OBSERVER_REQUEST_ID_MIDDLEWARE=true
 OBSERVER_REQUEST_ID_HEADER=X-Request-ID
@@ -77,7 +78,10 @@ OBSERVER_REQUEST_ID_HEADER=X-Request-ID
 OBSERVER_REDACT_KEYS=password,password_confirmation,passwd,secret,client_secret,api_key,apikey,access_token,refresh_token,token,authorization,cookie,set-cookie,credit_card,card_number,cvv,cvc
 ```
 
-`OBSERVER_APP_NAME` defaults to `APP_NAME`. The optional
+`OBSERVER_APP_NAME` defaults to `APP_NAME`. `OBSERVER_HOSTNAME` defaults to
+the machine hostname; set a distinct value per node (for example `web-1`,
+`web-2`) when several servers behind a load balancer share one, so their
+logs can be filtered separately. The optional
 `OBSERVER_REDACT_KEYS` value is a comma-separated list of sensitive key
 fragments.
 

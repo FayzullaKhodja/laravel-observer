@@ -37,6 +37,10 @@ return [
 
     'app_name' => env('OBSERVER_APP_NAME'),
 
+    // Server label sent with every batch. Defaults to the machine hostname; set it
+    // explicitly when several nodes (e.g. behind a load balancer) share one.
+    'hostname' => env('OBSERVER_HOSTNAME'),
+
     'level' => env('OBSERVER_LEVEL', 'debug'),
 
     /*

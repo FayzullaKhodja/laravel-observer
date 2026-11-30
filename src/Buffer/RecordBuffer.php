@@ -112,7 +112,7 @@ class RecordBuffer
             'source' => [
                 'environment' => $this->limit((string) $this->app->environment(), 64),
                 'app_name' => $this->limit((string) (config('observer.app_name') ?: config('app.name', 'Laravel')), 255),
-                'hostname' => $this->limit(gethostname() ?: php_uname('n'), 255),
+                'hostname' => $this->limit((string) (config('observer.hostname') ?: gethostname() ?: php_uname('n')), 255),
                 'php_version' => $this->limit(PHP_VERSION, 64),
                 'laravel_version' => $this->limit($this->app->version(), 64),
             ],
